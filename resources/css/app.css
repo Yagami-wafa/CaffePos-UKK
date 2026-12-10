@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+/*
+ * Only things Tailwind utilities cannot express live here:
+ * design tokens, keyframes, scrollbar hiding, and safe-area helpers.
+ */
+@theme {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+    --color-cream: #f2f3ee;
+    --color-paper: #f8f8f4;
+    --color-ink: #27322d;
+    --color-muted: #87918a;
+    --color-line: #e9ece6;
+    --color-forest: #39795a;
+    --color-forest-deep: #286448;
+    --color-mint: #e8f3eb;
+    --color-apricot: #dc8a50;
+    --color-rust: #a54b43;
+
+    --animate-arrive: arrive 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+
+    body {
+        text-rendering: optimizeLegibility;
+        font-synthesis: none;
+    }
+
+    button,
+    [role='button'] {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+@utility no-scrollbar {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/*
+ * Cross-cutting visuals repeated across admin, cashier, customer and
+ * storefront Blade files. Tailwind v4 cannot @apply a custom class inside
+ * another one, so every class lists its full utility set.
+ */
+@layer components {
+    .surface {
+        @apply rounded-[5px] border border-line bg-white;
+    }
+
+    .card {
+        @apply rounded-[5px] border border-line bg-white p-5;
+    }
+
+    .btn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded border-0 px-3.5 py-2.5 text-xs font-bold whitespace-nowrap transition;
+    }
+
+    .btn-primary {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded border-0 bg-forest px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-white transition hover:bg-forest-deep;
+    }
+
+    .btn-secondary {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded border border-line bg-white px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-ink transition hover:bg-paper;
+    }
+
+    .btn-warn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded border-0 bg-[#b8863e] px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-white transition hover:bg-[#9a6f30];
+    }
+
+    .btn-danger {
+        @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded border-0 bg-[#faeeec] px-3.5 py-2.5 text-xs font-bold whitespace-nowrap text-[#a54b43] transition hover:bg-[#a54b43] hover:text-white;
+    }
+
+    .btn-sm {
+        @apply min-h-0 px-2.5 py-1.5 text-[11px];
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-[20px] px-2.5 py-1.5 text-[11px] font-bold whitespace-nowrap;
+    }
+
+    .badge-neutral {
+        @apply inline-flex items-center gap-1 rounded-[20px] bg-paper px-2.5 py-1.5 text-[11px] font-bold whitespace-nowrap text-[#707b73];
+    }
+
+    .badge-info {
+        @apply inline-flex items-center gap-1 rounded-[20px] bg-[#fff5df] px-2.5 py-1.5 text-[11px] font-bold whitespace-nowrap text-[#92672e];
+    }
+
+    .badge-success {
+        @apply inline-flex items-center gap-1 rounded-[20px] bg-mint px-2.5 py-1.5 text-[11px] font-bold whitespace-nowrap text-forest-deep;
+    }
+
+    .badge-danger {
+        @apply inline-flex items-center gap-1 rounded-[20px] bg-[#faeeec] px-2.5 py-1.5 text-[11px] font-bold whitespace-nowrap text-[#9c3932];
+    }
+
+    .field-label {
+        @apply grid content-start gap-[7px] text-xs font-bold;
+    }
+
+    .field-input {
+        @apply min-h-[42px] w-full rounded border border-line bg-white px-[11px] py-2.5 text-[13px] text-ink;
+    }
+
+    .table-shell {
+        @apply overflow-x-auto rounded-[5px] border border-line bg-white;
+    }
+
+    .table-head {
+        @apply bg-[#f8f9f6] text-[11px] text-[#707b73];
+    }
+
+    .table-cell {
+        @apply whitespace-nowrap border-b border-line px-[17px] py-[15px];
+    }
+
+    .section-head {
+        @apply mb-3.5 flex flex-wrap items-center justify-between gap-3;
+    }
+}
