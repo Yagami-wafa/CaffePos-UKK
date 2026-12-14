@@ -75,9 +75,12 @@
                     <a class="max-w-[180px] overflow-hidden text-ellipsis whitespace-nowrap text-[11px] font-bold text-forest-deep no-underline"
                         href="{{ route('login') }}">Masuk</a>
                 @endauth
+                {{-- Di layar besar keranjang dibuka sebagai halaman penuh: panel
+                     ringkasan beserta tombol checkout-nya hidup di sana. Popup
+                     keranjang hanya untuk navigasi bawah di ponsel. --}}
                 <button
                     class="relative grid size-[42px] cursor-pointer place-items-center rounded-full border border-line bg-white max-[700px]:size-[38px]"
-                    data-cart-sheet-open aria-label="Buka keranjang">
+                    data-screen="cart" aria-label="Buka keranjang">
                     <svg viewBox="0 0 24 24"
                         class="size-5 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.6]">
                         <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 8H6" />

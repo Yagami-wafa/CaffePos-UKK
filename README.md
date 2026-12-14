@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CafePOS
 
 CafePOS adalah prototipe aplikasi pemesanan kafe berbasis Laravel 13 dengan tampilan yang dirancang untuk ponsel. Antarmuka dan alur pemesanan menggunakan bahasa Indonesia.
@@ -187,3 +188,7 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+=======
+# CaffePos-UKK
+UKK
+>>>>>>> aad4282e675ed8230757dd9b21934db2b1b5400a

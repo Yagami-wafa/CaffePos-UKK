@@ -330,6 +330,7 @@ function showOrderDetail(publicId) {
 	state.order = history.find((entry) => entry.publicId === publicId) || state.order;
 	saveState();
 	document.querySelector('#ordersListView').hidden = true;
+	document.querySelector('#ordersDeviceList').hidden = true;
 	document.querySelector('#ordersDetail').hidden = false;
 	renderOrder();
 	renderOrderList();
@@ -340,6 +341,7 @@ function showOrderList() {
 	openOrderId = null;
 	document.querySelector('#ordersDetail').hidden = true;
 	document.querySelector('#ordersListView').hidden = false;
+	document.querySelector('#ordersDeviceList').hidden = false;
 	renderOrderList();
 	renderHistory();
 }
